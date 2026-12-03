@@ -1,0 +1,62 @@
+# Catalogo inicial de metricas de PAFA para la Com. "A" 8508
+# Los umbrales numericos quedan marcados DECIDIR hasta que el BCRA publique el SLA de la IEP.
+
+version: "0.1.0"
+norma: "BCRA Com. A 8508 (05/11/2026)"
+
+metricas:
+  - id: M-P1-LATENCIA
+    nombre: "Latencia de notificacion de credito push inter-esquema (hasta ACK)"
+    flujo: P1
+    unidad: ms
+    agregacion: ["p50", "p95", "p99"]
+    referencia_norma: "Com. A 8508, punto 1 (1.2.6) y Anexo 1.1-1.8"
+    umbral: "DECIDIR (paridad con intra-esquema; SLA pendiente en CIMPRA)"
+
+  - id: M-P1-SIN-ACK
+    nombre: "Tasa de notificaciones de credito push sin ACK inmediato"
+    flujo: S1
+    unidad: porcentaje
+    agregacion: ["diaria", "mensual"]
+    referencia_norma: "Com. A 8508, Anexo 1.1.3-1.8.3"
+    umbral: "DECIDIR"
+
+  - id: M-P2-LATENCIA-DEBITO
+    nombre: "Latencia de la API sincronica de solicitud de debito pull entre administradores"
+    flujo: P2
+    unidad: ms
+    agregacion: ["p50", "p95", "p99"]
+    referencia_norma: "Com. A 8508, punto 1 (1.2.6) y Anexo 2.1-2.8"
+    umbral: "DECIDIR (tiempo maximo a acordar entre administradores segun Anexo 2.x.3)"
+
+  - id: M-P2-REVERSO-TECNICO
+    nombre: "Tasa de operaciones pull derivadas a reverso tecnico y resolucion en linea vs conciliacion"
+    flujo: S1
+    unidad: porcentaje
+    agregacion: ["diaria", "mensual"]
+    referencia_norma: "Com. A 8508, Anexo 2.1.3-2.8.3"
+    umbral: "DECIDIR"
+
+  - id: M-S3-CONCILIACION
+    nombre: "Diferencias pendientes tras el archivo de conciliacion al final del dia de compensacion"
+    flujo: S3
+    unidad: cantidad
+    agregacion: ["diaria"]
+    referencia_norma: "Com. A 8508, Anexo 1.x.3 y 2.x.3"
+    umbral: "DECIDIR (objetivo esperado: 0 diferencias no conciliadas)"
+
+  - id: M-S4-REPLICA-DIARIA
+    nombre: "Cumplimiento horario del archivo diario de novedades CVU y alias"
+    flujo: S4
+    unidad: porcentaje
+    agregacion: ["mensual"]
+    referencia_norma: "Com. A 8508, punto 3 (vigencia 15/02/2027)"
+    umbral: "DECIDIR"
+
+  - id: M-S4-REPLICA-ONLINE
+    nombre: "Latencia de propagacion en la interfaz en linea sincronica de CVU y alias"
+    flujo: S4
+    unidad: ms
+    agregacion: ["p50", "p95", "p99"]
+    referencia_norma: "Com. A 8508, punto 3 (vigencia 31/03/2027)"
+    umbral: "DECIDIR"
