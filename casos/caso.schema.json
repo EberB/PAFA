@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pafa.ar/schemas/caso.schema.json",
+  "title": "Caso de interoperabilidad PAFA",
+  "description": "Esquema mínimo para describir y validar un caso verificable de PAFA (Apache 2.0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "titulo",
+    "estado",
+    "norma",
+    "flujo",
+    "actores",
+    "precondiciones",
+    "pasos",
+    "resultado_esperado"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+-[0-9]{2,}(-[a-z0-9-]+)?$",
+      "description": "Identificador estable del caso (por ejemplo, A8508-01)."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Versión semántica del caso."
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Título corto y descriptivo del escenario."
+    },
+    "estado": {
+      "type": "string",
+      "enum": ["borrador", "en-revision", "publicado", "superado"],
+      "description": "Estado del caso en el ciclo de revisión de PAFA."
+    },
+    "norma": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["comunicacion", "referencia"],
+      "properties": {
+        "comunicacion": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Norma de origen (por ejemplo, BCRA Com. A 8508)."
+        },
+        "referencia": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Punto o sección exacta de la norma o su Anexo (por ejemplo, Anexo 1.1)."
+        },
+        "fecha_vigencia": {
+          "type": "string",
+          "format": "date",
+          "description": "Fecha normativa de entrada en vigencia (YYYY-MM-DD), si aplica."
+        }
+      }
+    },
+    "flujo": {
+      "type": "string",
+      "enum": ["P1", "P2", "S1", "S2", "S3", "S4", "R1", "R2"],
+      "description": "Código del flujo de PAFA al que pertenece el caso."
+    },
+    "camino": {
+      "type": "string",
+      "enum": ["exitoso", "no-exitoso"],
+      "default": "exitoso",
+      "description": "Tipo de camino ejercitado en el caso."
+    },
+    "actores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origen", "destino", "administrador_origen", "administrador_destino"],
+      "properties": {
+        "origen": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Rol de la entidad que inicia o solicita (por ejemplo, banco o psp)."
+        },
+        "destino": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Rol de la entidad contraparte (por ejemplo, banco o psp)."
+        },
+        "administrador_origen": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Esquema/administrador de la entidad origen."
+        },
+        "administrador_destino": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Esquema/administrador de la entidad destino."
+        },
+        "camara": {
+          "type": "string",
+          "description": "Cámara interviniente, cuando aplica (por ejemplo, CEC-BV)."
+        }
+      }
+    },
+    "precondiciones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      },
+      "description": "Condiciones que deben cumplirse antes de iniciar la secuencia."
+    },
+    "pasos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["orden", "emisor", "receptor", "accion", "esperado"],
+        "properties": {
+          "orden": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "emisor": {
+            "type": "string",
+            "minLength": 2
+          },
+          "receptor": {
+            "type": "string",
+            "minLength": 2
+          },
+          "accion": {
+            "type": "string",
+            "minLength": 3
+          },
+          "inter_esquema": {
+            "type": "boolean",
+            "description": "Indica si el paso cruza entre dos administradores de esquema."
+          },
+          "canal": {
+            "type": "string",
+            "enum": ["http", "iso20022", "iso8583", "archivo", "interno"]
+          },
+          "esperado": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "resultado_esperado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["descripcion", "criterios"],
+      "properties": {
+        "descripcion": {
+          "type": "string",
+          "minLength": 5
+        },
+        "criterios": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "pendientes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3
+      },
+      "description": "Marcas DECIDIR o VER que siguen abiertas para completar el caso."
+    },
+    "referencias": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3
+      },
+      "description": "Fuentes normativas o técnicas citadas por el caso."
+    }
+  }
+}

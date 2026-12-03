@@ -1,0 +1,88 @@
+id: A8508-01
+version: "0.1.0"
+titulo: "Push · Banco de LINK/NEWPAY envía fondos a un banco de COELSA (crédito forzado)"
+estado: borrador
+norma:
+  comunicacion: "BCRA Com. A 8508"
+  referencia: "Anexo 1.1 (1.1.2 camino exitoso)"
+  fecha_vigencia: "2027-04-06"
+flujo: P1
+camino: exitoso
+actores:
+  origen: "Banco (LINK/NEWPAY)"
+  destino: "Banco (COELSA)"
+  administrador_origen: "Red Link SA / Newpay SAU"
+  administrador_destino: "COELSA"
+precondiciones:
+  - "El banco origen opera con el esquema LINK/NEWPAY y el banco destino opera con el esquema COELSA."
+  - "La cuenta origen tiene saldo disponible suficiente para autorizar el débito."
+  - "La CBU destino corresponde a una cuenta activa en el banco destino de COELSA."
+  - "Rige la garantía del esquema que debita la cuenta (punto 4.a de la Com. A 8508)."
+pasos:
+  - orden: 1
+    emisor: "Banco origen (LINK/NEWPAY)"
+    receptor: "Administrador/Procesador LINK/NEWPAY"
+    accion: "Inicia la transferencia push mediante consulta de titularidad de CBU destino."
+    inter_esquema: false
+    canal: interno
+    esperado: "El procesador LINK/NEWPAY recibe la consulta de titularidad."
+  - orden: 2
+    emisor: "Administrador/Procesador LINK/NEWPAY"
+    receptor: "Administrador COELSA"
+    accion: "Envía consulta de titularidad de CBU destino al administrador COELSA."
+    inter_esquema: true
+    canal: http
+    esperado: "COELSA valida y devuelve los datos de titularidad de la CBU destino."
+  - orden: 3
+    emisor: "Administrador/Procesador LINK/NEWPAY"
+    receptor: "Banco origen (LINK/NEWPAY)"
+    accion: "Reenvía la respuesta de titularidad al banco origen."
+    inter_esquema: false
+    canal: interno
+    esperado: "El banco origen queda en condiciones de iniciar la transferencia."
+  - orden: 4
+    emisor: "Banco origen (LINK/NEWPAY)"
+    receptor: "Administrador/Procesador LINK/NEWPAY"
+    accion: "Inicia la transferencia push."
+    inter_esquema: false
+    canal: interno
+    esperado: "El procesador solicita el débito al banco origen."
+  - orden: 5
+    emisor: "Banco origen (LINK/NEWPAY)"
+    receptor: "Administrador/Procesador LINK/NEWPAY"
+    accion: "Valida saldo, autoriza y confirma el débito."
+    inter_esquema: false
+    canal: interno
+    esperado: "El débito queda confirmado en el esquema origen."
+  - orden: 6
+    emisor: "Administrador/Procesador LINK/NEWPAY"
+    receptor: "Administrador COELSA"
+    accion: "Realiza y notifica el crédito al administrador COELSA."
+    inter_esquema: true
+    canal: iso8583
+    esperado: "COELSA responde con ACK al procesador LINK/NEWPAY."
+  - orden: 7
+    emisor: "Administrador/Procesador LINK/NEWPAY"
+    receptor: "Banco origen (LINK/NEWPAY)"
+    accion: "Confirma la operación al banco origen."
+    inter_esquema: false
+    canal: interno
+    esperado: "El banco origen notifica al cliente ordenante conforme la IEP (sin usar términos DEBIN/CREDIN)."
+  - orden: 8
+    emisor: "Administrador COELSA"
+    receptor: "Banco destino (COELSA)"
+    accion: "Ejecuta el crédito forzado en el banco destino."
+    inter_esquema: false
+    canal: interno
+    esperado: "Los fondos quedan acreditados de forma inmediata en la cuenta destino."
+resultado_esperado:
+  descripcion: "El banco destino de COELSA acredita los fondos por crédito forzado y el banco origen de LINK/NEWPAY recibe confirmación tras el ACK entre administradores."
+  criterios:
+    - "La consulta de titularidad de CBU destino entre administradores responde con éxito antes del débito."
+    - "COELSA devuelve ACK a la notificación de crédito enviada por LINK/NEWPAY."
+    - "El crédito en el banco destino es forzado y se completa en las mismas condiciones de nivel de servicio que una transferencia intra-esquema (punto 1.2.6)."
+pendientes:
+  - "DECIDIR: mapeo de la notificación de crédito (paso 6) entre ISO 8583 citado en el Anexo 1.1.2 y la guía ISO 20022 propuesta en PAFA."
+  - "VER: contrato exacto de la consulta de titularidad entre administradores (paso 2) cuando se publique la IEP en CIMPRA."
+referencias:
+  - "BCRA, Comunicación A 8508 (05/11/2026), puntos 1, 4, 6, 7 y Anexo 1.1"

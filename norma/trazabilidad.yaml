@@ -1,0 +1,164 @@
+# Trazabilidad: punto de la norma -> flujo PAFA -> casos
+# Fuente: BCRA, Comunicacion "A" 8508 (05/11/2026), Circular SINAP 1-260
+# Verificada: 03/12/2026
+
+norma:
+  id: BCRA-A-8508
+  titulo: "Comunicacion A 8508 — Sistema Nacional de Pagos: interoperabilidad de transferencias inmediatas"
+  fecha_emision: "2026-11-05"
+  url: "https://www.bcra.gob.ar/Pdfs/comytexord/A8508.pdf"
+  redes:
+    - COELSA
+    - Red Link SA
+    - Newpay SAU
+
+trazabilidad:
+  - punto: "1"
+    referencia: "TO SNP - Transferencias - NC, punto 1.2.6 (Ecosistema interoperable)"
+    resumen: "Interoperabilidad entre esquemas en iguales condiciones de nivel de servicio; cada etapa sigue las reglas del esquema responsable."
+    flujos: ["P1", "P2", "S1"]
+    casos: ["A8508-01", "A8508-02", "A8508-03", "A8508-04", "A8508-05", "A8508-06", "A8508-07", "A8508-08", "A8508-09", "A8508-10", "A8508-11", "A8508-12", "A8508-13", "A8508-14", "A8508-15", "A8508-16"]
+
+  - punto: "2"
+    referencia: "TO SNP - Servicios de Pago, punto 2.4 (Base de datos de CVU)"
+    resumen: "La CEC-BV opera y administra la base de CVU; los PSP acceden mediante al menos un banco patrocinante."
+    flujos: ["S4"]
+    casos: ["A8508-02", "A8508-03", "A8508-04", "A8508-06", "A8508-07", "A8508-08", "A8508-10", "A8508-11", "A8508-12", "A8508-14", "A8508-15", "A8508-16"]
+
+  - punto: "3"
+    referencia: "Replicas gratuitas de base de CVU y correlaciones alias-CBU / alias-CVU"
+    resumen: "Replica masiva inicial y archivo diario desde 15/02/2027; interfaz en linea sincronica desde 31/03/2027."
+    fecha_vigencia: "2027-02-15"
+    flujos: ["S4"]
+    casos: []
+    nota: "VER: definir casos especificos de replica S4 una vez publicadas las especificaciones de CIMPRA."
+
+  - punto: "4"
+    referencia: "Flujos interoperables push y pull (IEP) y premisas a, b, c"
+    resumen: "Vigencia 06/04/2027 entre Red Link/Newpay y COELSA; garantia del esquema que debita; recepcion de acreditaciones de cualquier administrador; eleccion de esquema unico."
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "P2", "S1", "S3"]
+    casos: ["A8508-01", "A8508-02", "A8508-03", "A8508-04", "A8508-05", "A8508-06", "A8508-07", "A8508-08", "A8508-09", "A8508-10", "A8508-11", "A8508-12", "A8508-13", "A8508-14", "A8508-15", "A8508-16"]
+
+  - punto: "5"
+    referencia: "Derogacion puntos 15 y 16 de Com. A 6423"
+    resumen: "Deja sin efecto disposiciones previas de la Com. A 6423."
+    flujos: []
+    casos: []
+
+  - punto: "6"
+    referencia: "TO SNP - Transferencias - NC, Seccion 4 (IEP y SLA)"
+    resumen: "Reglas de interoperabilidad, garantias, mensajeria, APIs y SLA definidos por el BCRA previa consulta en CIMPRA."
+    flujos: ["P1", "P2", "S1", "S3", "R1", "R2"]
+    casos: []
+    nota: "VER: incorporar trazabilidad fina cuando el BCRA publique la IEP y el SLA."
+
+  - punto: "7"
+    referencia: "TO SNP - Transferencias - NC, punto 2.5 (Mensajeria de confirmacion)"
+    resumen: "Notificacion al ordenante segun IEP; prohibicion de usar DEBIN/CREDIN o similares en interfaces al cliente."
+    flujos: ["P1", "P2"]
+    casos: []
+    nota: "DECIDIR: incluir verificacion de nomenclatura en los criterios de casos o en medicion."
+
+  - punto: "8"
+    referencia: "API en linea gratuita de garantias (CEC-BV)"
+    resumen: "Informacion en linea sobre adelantos y devoluciones de garantias vinculadas a transferencias inmediatas."
+    flujos: ["S3"]
+    casos: []
+    nota: "VER: fecha de vigencia y especificacion de la API."
+
+  - punto: "Anexo 1.1"
+    referencia: "Push - Banco LINK/NEWPAY envia fondos a Banco COELSA (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "S1", "S3"]
+    casos: ["A8508-01"]
+
+  - punto: "Anexo 1.2"
+    referencia: "Push - PSP LINK/NEWPAY envia fondos a PSP COELSA (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "S1", "S3"]
+    casos: ["A8508-02"]
+
+  - punto: "Anexo 1.3"
+    referencia: "Push - PSP LINK/NEWPAY envia fondos a Banco COELSA (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "S1", "S3"]
+    casos: ["A8508-03"]
+
+  - punto: "Anexo 1.4"
+    referencia: "Push - Banco LINK/NEWPAY envia fondos a PSP COELSA (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "S1", "S3"]
+    casos: ["A8508-04"]
+
+  - punto: "Anexo 1.5"
+    referencia: "Push - Banco COELSA envia fondos a Banco LINK/NEWPAY (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "S1", "S3"]
+    casos: ["A8508-05"]
+
+  - punto: "Anexo 1.6"
+    referencia: "Push - PSP COELSA envia fondos a PSP LINK/NEWPAY (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "S1", "S3"]
+    casos: ["A8508-06"]
+
+  - punto: "Anexo 1.7"
+    referencia: "Push - PSP COELSA envia fondos a Banco LINK/NEWPAY (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "S1", "S3"]
+    casos: ["A8508-07"]
+
+  - punto: "Anexo 1.8"
+    referencia: "Push - Banco COELSA envia fondos a PSP LINK/NEWPAY (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P1", "S1", "S3"]
+    casos: ["A8508-08"]
+
+  - punto: "Anexo 2.1"
+    referencia: "Pull - Banco LINK/NEWPAY solicita fondos a Banco COELSA (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P2", "S1", "S3"]
+    casos: ["A8508-09"]
+
+  - punto: "Anexo 2.2"
+    referencia: "Pull - PSP LINK/NEWPAY solicita fondos a PSP COELSA (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P2", "S1", "S3"]
+    casos: ["A8508-10"]
+
+  - punto: "Anexo 2.3"
+    referencia: "Pull - PSP LINK/NEWPAY solicita fondos a Banco COELSA (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P2", "S1", "S3"]
+    casos: ["A8508-11"]
+
+  - punto: "Anexo 2.4"
+    referencia: "Pull - Banco LINK/NEWPAY solicita fondos a PSP COELSA (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P2", "S1", "S3"]
+    casos: ["A8508-12"]
+
+  - punto: "Anexo 2.5"
+    referencia: "Pull - Banco COELSA solicita fondos a Banco LINK/NEWPAY (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P2", "S1", "S3"]
+    casos: ["A8508-13"]
+
+  - punto: "Anexo 2.6"
+    referencia: "Pull - PSP COELSA solicita fondos a PSP LINK/NEWPAY (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P2", "S1", "S3"]
+    casos: ["A8508-14"]
+
+  - punto: "Anexo 2.7"
+    referencia: "Pull - PSP COELSA solicita fondos a Banco LINK/NEWPAY (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P2", "S1", "S3"]
+    casos: ["A8508-15"]
+
+  - punto: "Anexo 2.8"
+    referencia: "Pull - Banco COELSA solicita fondos a PSP LINK/NEWPAY (credito forzado)"
+    fecha_vigencia: "2027-04-06"
+    flujos: ["P2", "S1", "S3"]
+    casos: ["A8508-16"]
